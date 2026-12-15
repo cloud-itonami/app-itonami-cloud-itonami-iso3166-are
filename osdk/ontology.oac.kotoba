@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-are
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.aremarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-are")
+  (:iri-base "https://itonami.cloud/ns/are-market-entry-compliance#")
+
+  (class :are-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/entityId)
+    (:required [:are-market-entry-compliance/entityId :are-market-entry-compliance/legalName :are-market-entry-compliance/tradeLicenseNumber :are-market-entry-compliance/isAuthorizedRepresentative :are-market-entry-compliance/intakeTimestamp :are-market-entry-compliance/complianceScore])
+    (:invariant "All seven governor checks must pass in priority order; any hard violation blocks commit and cannot be overridden by human approver.")
+    (:meaning "governor"))
+
+  (class :are-market-entry-compliance/StatuteProvision
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/provisionId)
+    (:required [:are-market-entry-compliance/provisionId :are-market-entry-compliance/statuteCode :are-market-entry-compliance/provisionText :are-market-entry-compliance/sourceUrl :are-market-entry-compliance/retrievedAt :are-market-entry-compliance/isHardViolation :are-market-entry-compliance/entityId])
+    (:invariant "Every statute provision must cite a source URL that was actually fetched and read; no provision may exist without spec-basis citation.")
+    (:meaning "source-of-truth"))
+
+  (class :are-market-entry-compliance/CultureCatalogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/entryId)
+    (:required [:are-market-entry-compliance/entryId :are-market-entry-compliance/iso3Code :are-market-entry-compliance/category :are-market-entry-compliance/summary :are-market-entry-compliance/sourceUrl :are-market-entry-compliance/retrievedAt])
+    (:invariant "Every culture catalog entry must cite a source URL that was actually fetched and read on :culture/retrieved-at; summaries state only what th")
+    (:meaning "source-of-truth"))
+
+  (class :are-market-entry-compliance/GovernorCheck
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/checkId)
+    (:required [:are-market-entry-compliance/checkId :are-market-entry-compliance/checkName :are-market-entry-compliance/priorityOrder :are-market-entry-compliance/isHardViolation :are-market-entry-compliance/lastEvaluatedAt :are-market-entry-compliance/passRate :are-market-entry-compliance/provisionId])
+    (:invariant "Audit ledger entries are immutable once written; no entry may be modified or deleted after creation.")
+    (:meaning "append-only-log"))
+
+  (class :are-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/ledgerEntryId)
+    (:required [:are-market-entry-compliance/ledgerEntryId :are-market-entry-compliance/eventType :are-market-entry-compliance/actorId :are-market-entry-compliance/occurredAt :are-market-entry-compliance/payloadHash :are-market-entry-compliance/isImmutable :are-market-entry-compliance/entityId :are-market-entry-compliance/checkId])
+    (:invariant "A market-entry entity cannot proceed to the decide phase unless all required evidence checklist items are submitted and verified.")
+    (:meaning "compliance-gate"))
+
+  (class :are-market-entry-compliance/EvidenceChecklistItem
+    (:extends [:kotoba/Resource])
+    (:implements [:are-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :are-market-entry-compliance/checklistItemId)
+    (:required [:are-market-entry-compliance/checklistItemId :are-market-entry-compliance/itemDescription :are-market-entry-compliance/isRequired :are-market-entry-compliance/isSubmitted :are-market-entry-compliance/submittedAt :are-market-entry-compliance/verificationStatus :are-market-entry-compliance/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A single required evidence document or verification artifact in the market-entry evidence checklist."))
+
+  (relation :are-market-entry-compliance/entityStatuteProvision
+    (:from :are-market-entry-compliance/MarketEntryEntity)
+    (:to :are-market-entry-compliance/StatuteProvision)
+    (:foreign-key :are-market-entry-compliance/entityId))
+
+  (relation :are-market-entry-compliance/entityAuditLedgerEntry
+    (:from :are-market-entry-compliance/MarketEntryEntity)
+    (:to :are-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :are-market-entry-compliance/entityId))
+
+  (relation :are-market-entry-compliance/governorCheckAuditLedgerEntry
+    (:from :are-market-entry-compliance/GovernorCheck)
+    (:to :are-market-entry-compliance/AuditLedgerEntry)
+    (:foreign-key :are-market-entry-compliance/checkId))
+
+  (relation :are-market-entry-compliance/entityEvidenceChecklistItem
+    (:from :are-market-entry-compliance/MarketEntryEntity)
+    (:to :are-market-entry-compliance/EvidenceChecklistItem)
+    (:foreign-key :are-market-entry-compliance/entityId))
+
+  (relation :are-market-entry-compliance/statuteProvisionGovernorCheck
+    (:from :are-market-entry-compliance/StatuteProvision)
+    (:to :are-market-entry-compliance/GovernorCheck)
+    (:foreign-key :are-market-entry-compliance/provisionId))
+
+  (action :are-market-entry-compliance/register-market-entry-entity
+    (:target :are-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new market-entry entity record and initiates the intake phase of the compliance pipeline."))
+
+  (action :are-market-entry-compliance/evaluate-governor-check
+    (:target :are-market-entry-compliance/GovernorCheck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs a single governor check against the current state of a market-entry entity and records the result."))
+
+  (action :are-market-entry-compliance/submit-evidence-item
+    (:target :are-market-entry-compliance/EvidenceChecklistItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks an evidence checklist item as submitted and triggers verification workflow."))
+
+  (action :are-market-entry-compliance/append-audit-ledger-entry
+    (:target :are-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a state transition or decision event."))
+
+  (action :are-market-entry-compliance/retrieve-culture-catalog-entry
+    (:target :are-market-entry-compliance/CultureCatalogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Fetches and verifies a culture catalog entry from its cited source URL, recording provenance."))
+
+)
