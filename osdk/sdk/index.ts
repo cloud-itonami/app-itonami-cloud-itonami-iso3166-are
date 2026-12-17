@@ -1,22 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  evaluateGovernorCheck,
-  registerMarketEntryEntity,
-  retrieveCultureCatalogEntry,
-  submitEvidenceItem,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  CultureCatalogEntry,
-  EvidenceChecklistItem,
-  GovernorCheck,
-  MarketEntryEntity,
-  StatuteProvision,
+  RepositoryAnchor,
+  Iso3166AreConceptNode,
+  Iso3166AreCrosswalkEdge,
+  Iso3166AreReceipt,
+  Iso3166AreSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

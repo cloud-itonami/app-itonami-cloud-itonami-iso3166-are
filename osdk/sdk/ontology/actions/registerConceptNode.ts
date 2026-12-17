@@ -8,17 +8,29 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace evaluateGovernorCheck {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    checkId: {
-      displayName: 'CheckId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    checkName: {
-      displayName: 'CheckName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,32 +59,32 @@ export namespace evaluateGovernorCheck {
       nullable: false;
       type: 'string';
     };
-    isHardViolation: {
-      displayName: 'IsHardViolation';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
-    };
-    lastEvaluatedAt: {
-      displayName: 'LastEvaluatedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    passRate: {
-      displayName: 'PassRate';
-      multiplicity: false;
-      nullable: true;
-      type: 'double';
-    };
-    priorityOrder: {
-      displayName: 'PriorityOrder';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    provisionId: {
-      displayName: 'ProvisionId';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,12 +104,16 @@ export namespace evaluateGovernorCheck {
   };
 
   /**
-   * Runs a single governor check against the current state of a market-entry entity and records the result.
+   * Deterministically register a ISO3166-ARE concept node from the official codebook.
    */
   export interface Params {
-    readonly checkId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly checkName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -107,15 +123,15 @@ export namespace evaluateGovernorCheck {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isHardViolation: ActionParam.PrimitiveType<'boolean'>;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastEvaluatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly passRate?: ActionParam.PrimitiveType<'double'> | null;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly priorityOrder: ActionParam.PrimitiveType<'integer'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly provisionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace evaluateGovernorCheck {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Runs a single governor check against the current state of a market-entry entity and records the result.
+     * Deterministically register a ISO3166-ARE concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: evaluateGovernorCheck.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<evaluateGovernorCheck.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Runs a single governor check against the current state of a market-entry entity and records the result.
+ * Deterministically register a ISO3166-ARE concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} checkId
- * @param {ActionParam.PrimitiveType<"string">} checkName
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isHardViolation
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastEvaluatedAt]
- * @param {ActionParam.PrimitiveType<"double">} [passRate]
- * @param {ActionParam.PrimitiveType<"integer">} priorityOrder
- * @param {ActionParam.PrimitiveType<"string">} [provisionId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface evaluateGovernorCheck extends ActionDefinition<evaluateGovernorCheck.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'evaluateGovernorCheck';
-    description: 'Runs a single governor check against the current state of a market-entry entity and records the result.';
-    displayName: 'Evaluate Governor Check';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-ARE concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      GovernorCheck: {
+      Iso3166AreConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: evaluateGovernorCheck.ParamsDefinition;
-    rid: 'ri.action.evaluate-governor-check';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'evaluate-governor-check';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: evaluateGovernorCheck.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'evaluateGovernorCheck';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'evaluate-governor-check';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const evaluateGovernorCheck: evaluateGovernorCheck = {
-  apiName: 'evaluateGovernorCheck',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'evaluate-governor-check',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

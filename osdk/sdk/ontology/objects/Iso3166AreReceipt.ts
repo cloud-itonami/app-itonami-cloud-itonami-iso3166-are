@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryEntity } from './MarketEntryEntity.js';
+import type { Iso3166AreSchemeEntry } from './Iso3166AreSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EvidenceChecklistItem {
+export namespace Iso3166AreReceipt {
   export type PropertyKeys =
-    | 'checklistItemId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRequired'
-    | 'isSubmitted'
-    | 'itemDescription'
-    | 'submittedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'verificationStatus';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly referencingEntity: $SingleLinkAccessor<MarketEntryEntity>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166AreSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistItemId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistItemId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,12 +58,6 @@ export namespace EvidenceChecklistItem {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -75,27 +70,39 @@ export namespace EvidenceChecklistItem {
     /**
      *   property status: active
      *
-     *   display name: 'IsRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSubmitted'
+     *   display name: 'ReceiptId'
      */
-    readonly isSubmitted: $PropType['boolean'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ItemDescription'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly itemDescription: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'RootCid'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,41 +118,41 @@ export namespace EvidenceChecklistItem {
     /**
      *   property status: active
      *
-     *   display name: 'VerificationStatus'
+     *   display name: 'VerifiedAt'
      */
-    readonly verificationStatus: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EvidenceChecklistItem, EvidenceChecklistItem.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166AreReceipt, Iso3166AreReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceChecklistItem.Props = keyof EvidenceChecklistItem.Props,
-  > = $Osdk.Instance<EvidenceChecklistItem, OPTIONS, K>;
+    K extends keyof Iso3166AreReceipt.Props = keyof Iso3166AreReceipt.Props,
+  > = $Osdk.Instance<Iso3166AreReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EvidenceChecklistItem.Props = keyof EvidenceChecklistItem.Props,
+    K extends keyof Iso3166AreReceipt.Props = keyof Iso3166AreReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EvidenceChecklistItem extends $ObjectTypeDefinition {
+export interface Iso3166AreReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EvidenceChecklistItem';
-  primaryKeyApiName: 'checklistItemId';
+  apiName: 'Iso3166AreReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EvidenceChecklistItem.ObjectSet;
-    props: EvidenceChecklistItem.Props;
-    linksType: EvidenceChecklistItem.Links;
-    strictProps: EvidenceChecklistItem.StrictProps;
-    requiredProps: 'checklistItemId';
-    apiName: 'EvidenceChecklistItem';
-    description: 'A single required evidence document or verification artifact in the market-entry evidence checklist.';
-    displayName: 'Evidence Checklist Item';
+    objectSet: Iso3166AreReceipt.ObjectSet;
+    props: Iso3166AreReceipt.Props;
+    linksType: Iso3166AreReceipt.Links;
+    strictProps: Iso3166AreReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166AreReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ARE.';
+    displayName: 'ISO3166-ARE Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,24 @@ export interface EvidenceChecklistItem extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referencingEntity: $ObjectMetadata.Link<MarketEntryEntity, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166AreSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'checklistItemId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistItemId'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistItemId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,12 +193,6 @@ export interface EvidenceChecklistItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,27 +205,39 @@ export interface EvidenceChecklistItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      isRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSubmitted'
+       *   display name: 'ReceiptId'
        */
-      isSubmitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ItemDescription'
+       *   display name: 'RepositoryAnchorId'
        */
-      itemDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'RootCid'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,25 +253,25 @@ export interface EvidenceChecklistItem extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VerificationStatus'
+       *   display name: 'VerifiedAt'
        */
-      verificationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EvidenceChecklistItem';
+    rid: 'ri.Iso3166AreReceipt';
     status: 'ACTIVE';
-    titleProperty: 'checklistItemId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EvidenceChecklistItem = {
+export const Iso3166AreReceipt = {
   type: 'object',
-  apiName: 'EvidenceChecklistItem',
+  apiName: 'Iso3166AreReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'checklistItemId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EvidenceChecklistItem',
+    rid: 'ri.Iso3166AreReceipt',
   },
-} satisfies EvidenceChecklistItem & { internalDoNotUseMetadata: { rid: string } } as EvidenceChecklistItem;
+} satisfies Iso3166AreReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166AreReceipt;
